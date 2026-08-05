@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صهيب والضلع</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .name-btn {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.5);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .name-btn:active {
+            transform: scale(0.92);
+        }
+
+        .heart {
+            position: absolute;
+            top: -50px;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        .floating-text {
+            position: absolute;
+            bottom: -100px;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: riseUp 2.5s ease-out forwards;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        @keyframes riseUp {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+            100% {
+                bottom: 40vh;
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="name-btn" onclick="startEffect()">صهيب</button>
+
+    <script>
+        function startEffect() {
+            const heartTypes = ['❤️', '🤍'];
+            
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                    heart.style.left = Math.random() * 95 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 70);
+            }
+
+            const oldText = document.querySelector('.floating-text');
+            if (oldText) oldText.remove();
+
+            const textElem = document.createElement('div');
+            textElem.classList.add('floating-text');
+            textElem.innerText = 'الضلع';
+            document.body.appendChild(textElem);
+        }
+    </script>
+</body>
+</html>
